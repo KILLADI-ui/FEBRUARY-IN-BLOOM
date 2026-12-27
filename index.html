@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03091b">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>February in Bloom</title>
+<link rel="icon" href="art/star.svg">
+<link rel="preload" href="fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="art/gift.webp" as="image">
+<link rel="stylesheet" href="bloom.css">
+</head>
+<body>
+<svg class="icons" aria-hidden="true"><defs>
+<symbol id="present" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="4" rx="1"/><path d="M4 12v9h16v-9M12 8v13M12 8C12-1 1 2 6 6Q8 8 12 8C12-1 23 2 18 6Q16 8 12 8"/></symbol>
+<symbol id="petal" viewBox="0 0 24 24"><path d="M12 21C7 21 2 16 2 9c5 .5 10 5 10 12C12 14 17 9.5 22 9c0 7-5 12-10 12ZM8 11q0-5 4-9 4 4 4 9"/></symbol>
+<symbol id="wish" viewBox="0 0 24 24"><path d="M4 21v-8q0-2 2-2h12q2 0 2 2v8M2 21h20M12 8v3M4 15q2.5 4 5.3 0 2.7 4 5.4 0 2.8 4 5.3 0M12 2C11 4 10 4 10 6a2 2 0 0 0 4 0c0-1-1-2-2-4Z"/></symbol>
+<symbol id="stars" viewBox="0 0 24 24"><path d="M10 2Q9 11 2 12q7 1 8 10 1-9 8-10-7-1-8-10Zm9 0v5M16.5 4.5h5M19 17v5m-2.5-2.5h5"/></symbol>
+<symbol id="letter" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M3 6l9 7 9-7M3 19l7-7m4 0 7 7"/></symbol>
+<symbol id="light" viewBox="0 0 24 24"><path d="M7 5q5-6 10 0M5 5h14l1 7-3 6H7l-3-6zM4 12h16M12 18v5M10 21h4M10 5q-3 7 0 13m4-13q3 7 0 13"/></symbol>
+<symbol id="heart" viewBox="0 0 26 24"><path d="M12.4 21C7 16.6 1 12 1.6 6.8 2.1 1.4 9.1.1 12.8 7.2 17.2-.9 24 1 24.4 6c.6 6.8-7.7 10.7-12 15Z"/></symbol>
+<symbol id="planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12q-9 9 9 2T18 8"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 11A9 9 0 0 1 12 2Z"/><path d="M18 2v6M15 5h6"/></symbol>
+</defs></svg>
+<div id="world" data-act="0">
+ <div id="sets" aria-hidden="true">
+   <picture class="set here" id="pool"><source media="(max-aspect-ratio: 4/5)" srcset="art/portrait.webp"><img alt="" fetchpriority="high" src="art/pool.webp"></picture>
+   <img class="set" id="garden" src="art/garden.webp" fetchpriority="low" alt="">
+   <img class="set" id="desk" src="art/letter.webp" fetchpriority="low" alt="">
+   <img class="set" id="night" src="art/night.webp" fetchpriority="low" alt="">
+ </div>
+ <div id="shade"></div><canvas id="drift" aria-hidden="true"></canvas>
+ <header>
+   <button id="home" aria-label="Return to the gift"><span>A</span><i>&amp;</i><span>S</span><b>✧</b></button>
+   <div class="settings">
+     <button id="sound" class="glass" aria-label="Sound" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+     <button class="glass" id="index" aria-label="Chapters" aria-controls="chapters" aria-expanded="false"><i></i></button>
+   </div>
+ </header>
+ <main>
+ <section id="arrival" class="stage current" aria-label="Birthday gift">
+   <div class="hero">
+    <div class="date"><i></i>21 February<i></i></div>
+    <h1 tabindex="-1">Happy Birthday,<span>Sithara</span></h1>
+   </div>
+   <div id="treasure">
+    <div class="aura"></div>
+    <div id="reflection"></div>
+    <button id="box" aria-label="Lift the gift lid">
+     <span id="base"><b class="inside"></b><img src="art/gift.webp" alt="" draggable="false"></span>
+     <span id="lid"><img src="art/gift.webp" alt="" draggable="false"></span>
+     <span class="glint"></span>
+    </button>
+    <div class="moth ml" aria-hidden="true"></div><div class="moth mr" aria-hidden="true"></div>
+   </div>
+   <button id="unwrap" class="cta low"><svg><use href="#present"/></svg>Open your gift</button>
+ </section>
+ <section class="stage" inert id="blooms" aria-label="Moonlit garden">
+   <div class="intro">
+    <h2 tabindex="-1">A garden for <em>you</em></h2>
+    <p id="guidance">Tap anywhere to grow three flowers.</p>
+   </div>
+   <button id="plant" aria-label="Grow a flower"></button>
+   <div class="wishes">
+    <p id="message" aria-live="polite"></p>
+    <div id="buds" aria-label="Flowers grown"><b></b><b></b><b></b></div>
+    <button class="cta" hidden data-next="2"><svg><use href="#wish"/></svg>Time for cake</button>
+   </div>
+ </section>
+ <section class="stage" inert id="cake" aria-label="Birthday cake">
+   <div class="intro"><h2 tabindex="-1">Make a <em>wish</em></h2>
+   <p id="cakeHint" aria-live="polite">Tap the flames or swipe across all three.</p></div>
+   <div id="confection">
+    <div class="aura"></div><img class="dessert" src="art/cake.webp" draggable="false" alt="A strawberry and rose birthday cake with three gold striped candles">
+    <div id="candles">
+    <button aria-label="Blow out left candle"></button>
+    <button aria-label="Blow out middle candle"></button>
+    <button aria-label="Blow out right candle"></button>
+    </div>
+   </div>
+   <button id="blow" class="cta low"><svg><use href="#stars"/></svg><span>Blow out the candles</span></button>
+ </section>
+ <section class="stage" inert id="jewels" aria-label="Starlight">
+   <div class="intro"><h2 tabindex="-1">Written in <em>stars</em></h2>
+   <p>Drag to spin. Tap to change the shape.</p></div>
+   <button id="space" aria-label="Transform the stars"></button>
+   <div class="shape-bar glass" role="group" aria-label="Star shapes">
+    <button aria-pressed="true" aria-label="Jeweled heart"><svg><use href="#heart"/></svg></button>
+    <button aria-pressed="false" aria-label="Sithara in stars">S</button>
+    <button aria-pressed="false" aria-label="Ringed planet"><svg><use href="#planet"/></svg></button>
+    <button aria-pressed="false" aria-label="Crescent moon"><svg><use href="#moon"/></svg></button>
+   </div>
+   <button class="cta low" data-next="4"><svg><use href="#letter"/></svg>A letter for you</button>
+ </section>
+ <section class="stage" inert id="note" aria-label="Birthday letter">
+   <div class="intro"><h2 tabindex="-1">For your <em>eyes only</em></h2></div>
+   <button class="envelope" aria-label="Break the wax seal">
+    <span class="back"></span><span class="slip">My dear Sithu,</span>
+    <span class="fold"></span><span class="flap"></span>
+    <img src="art/seal.webp" alt="" draggable="false"><span class="to">To Sithara</span>
+   </button>
+   <p class="hint low">Tap the rose seal to open</p>
+   <div class="read" hidden>
+    <article tabindex="0" aria-label="Birthday message from Afif">
+     <div class="stationery">
+      <div class="mark">21 February</div>
+      <h3>My dear Sithu,</h3>
+      <p>Happy birthday! Remember when I said I’d do anything to make you smile? I meant it. I wish I could see your face right now.</p>
+      <p>I can think of a hundred things to say to you on my phone. Then I see you at interval, and suddenly all I can do is smile.</p>
+      <p><bdi lang="ar" dir="rtl">ما شاء الله</bdi> &nbsp; Masha Allah, you make even an ordinary school day something I look forward to.</p>
+      <p class="dua" lang="ar" dir="rtl">اللهم احفظها وأسعد قلبها وبارك لها في عمرها</p>
+      <p>May Allah protect you, fill your heart with joy and bless every year of your life. Ameen.</p>
+      <p>I hope this is the year you get to tell me, “Afif, it actually happened!” about that one thing you’ve been wishing for. Insha Allah <bdi lang="ar" dir="rtl">إن شاء الله</bdi></p>
+      <p class="sign">With love, Afif <svg><use href="#heart"/></svg></p>
+     </div>
+    </article>
+    <div class="keep" hidden>Scroll to keep reading</div>
+    <button class="cta" data-next="5"><svg><use href="#light"/></svg>One last surprise</button>
+   </div>
+ </section>
+ <section class="stage" inert id="finale" aria-label="A sky of lanterns">
+   <button id="release" aria-label="Release a lantern and fireworks"></button>
+   <div class="farewell">
+    <div class="arabic" lang="ar" dir="rtl">كل عام وأنتِ بخير</div>
+    <h2 tabindex="-1">Happy birthday,<em>Sithu</em></h2>
+    <p>Here’s to a year full of reasons to smile.</p>
+   </div>
+   <div class="send low"><p>Tap the sky to send up a lantern.</p>
+    <button class="cta" id="replay"><svg><use href="#present"/></svg>Open it again</button></div>
+ </section>
+ </main>
+ <canvas id="dust" aria-hidden="true"></canvas>
+ <footer>
+   <div class="from">From Afif<svg><use href="#heart"/></svg></div>
+   <button id="progress" aria-label="Browse chapters"><span>01</span><i></i><span>06</span></button>
+ </footer>
+ <div id="wash"></div>
+ <div class="scrim" hidden></div>
+ <nav id="chapters" hidden aria-label="Chapters">
+   <h2>Chapters</h2>
+   <button data-next="0"><svg><use href="#present"/></svg>The gift</button>
+   <button data-next="1"><svg><use href="#petal"/></svg>Moonlit garden</button>
+   <button data-next="2"><svg><use href="#wish"/></svg>Birthday wish</button>
+   <button data-next="3"><svg><use href="#stars"/></svg>Starlight</button>
+   <button data-next="4"><svg><use href="#letter"/></svg>My letter</button>
+   <button data-next="5"><svg><use href="#light"/></svg>Lanterns</button>
+ </nav>
+ <audio id="music" preload="none" loop src="bloom.mp3"></audio>
+</div>
+<script src="gsap.js"></script>
+<script type="module" src="main.js"></script>
+</body></html>

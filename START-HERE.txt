@@ -1,0 +1,102 @@
+FEBRUARY IN BLOOM
+Private backup   /   Version 1   /   27 December 2026
+
+OPEN THE GIFT ON YOUR LAPTOP
+
+1. Right-click the ZIP and choose Extract All. Use a short folder such as
+   C:\Bloom to leave room for the long filenames in the dependency folder.
+2. Open the extracted February-in-Bloom folder. Double-click Open-Offline.html
+   to open it in Chrome or Edge. It contains the artwork, fonts, animations
+   and sound. You can use it without an internet connection or a server.
+3. Click Sound off to turn the music on. Click the gift or lift its lid.
+   The menu in the top right lets you jump between all six scenes.
+
+If you see code or a blank preview, open the extracted HTML file in a browser.
+A ZIP viewer or a file manager's preview may block scripts. If the browser
+restricts local pages, use the local server instructions below.
+
+KEEP THE SURPRISE PRIVATE
+
+Anyone with a copy of this ZIP or the offline HTML can read the letter.
+The sign-in restrictions on the hosted site apply only to that site. Keep
+a second copy of this ZIP somewhere private. Opening it has no effect on the
+live website.
+
+RUN THE ORIGINAL PRODUCTION BUILD
+
+The original project uses JavaScript modules. Serve dist over local HTTP
+when you want to use its index.html. No npm installation is needed.
+
+Open a terminal in the extracted February-in-Bloom folder. On Windows you
+can type cmd in File Explorer's address bar and press Enter. With Python 3
+installed, run the command for your system.
+
+Windows
+    py -3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+
+macOS or Linux
+    python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+
+Open http://127.0.0.1:8000/ in a browser on that same computer.
+Press Ctrl+C in the terminal to stop the server. If port 8000 is busy,
+choose another port in both the command and the address.
+
+WHAT YOU HAVE
+
+Open-Offline.html
+    An additional self-contained copy made from this version of the site.
+    It does not update automatically when you edit the project.
+
+dist/
+    All 31 production files. The HTML, CSS and readable JavaScript here
+    are also part of the original source. The MP3 used on the site is
+    bloom.mp3. The art and fonts folders contain the optimized assets.
+    GSAP and the Three.js bundle are included locally.
+
+src/
+    Original Three.js rendering code, including the 3D heart and shaders.
+    Other interactions, procedural textures, flower geometry and fallback
+    effects are in the JavaScript files in dist.
+
+originals/
+    Full-resolution PNGs matched to the nine WebP images, plus the original
+    64-second WAV and its companion data file. The web version uses the
+    shorter edited MP3. The data file is retained for archival purposes.
+
+dependencies/
+    Offline npm cache with all 44 locked packages, including optional
+    platform-specific esbuild binaries. packages.json lists each package
+    version, its cache location and its integrity value. Keep _cacache
+    intact. The applicable package licenses are inside the archives.
+    Node.js, npm, Python and browsers are separate system tools.
+
+package.json, package-lock.json, .gitignore and .openai/hosting.json
+    Original project files. The hosting manifest identifies the project.
+    The backup contains no hosting credentials or repository history.
+
+SHA256SUMS.txt
+    Integrity checks for every other file as exported.
+
+OPTIONAL DEVELOPER REBUILD
+
+Work on a copy to keep the backup unchanged. In that copy's root folder
+with Node.js and npm installed, run these commands. The offline build was
+tested on Linux x64 with Node.js 24 and npm 11.
+
+    npm ci --offline --cache ./dependencies --no-audit --no-fund --ignore-scripts
+    npm run build
+
+The first command recreates node_modules from the included packages.
+The second rebuilds dist/spatial.js from src. The other files in dist
+are originals, so keep that folder. To see edits, use the local server
+above. Neither command publishes anything.
+
+VERSION RECORD
+
+Project     appgprj_6b30a8555e4881919df374d071239b15
+Version     1
+Commit      87cfc4d4d34f527ce58c89b0c5893f79702d25a7
+
+The saved version and source commit were matched before export. The
+production files were compared byte for byte with the deployment package.
+The separate offline page was tested through a local Chrome preview.

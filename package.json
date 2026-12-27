@@ -1,0 +1,30 @@
+{
+  "name": "february-in-bloom",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/three.js --bundle --format=esm --target=es2020 --minify --legal-comments=eof --outfile=dist/spatial.js"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "@fontsource/pinyon-script": "^5.1.0",
+    "@fontsource/ballet": "^5.1.0",
+    "@fontsource/italiana": "^5.1.0",
+    "@fontsource/baskervville": "^5.1.0",
+    "@fontsource/bodoni-moda": "^5.1.0",
+    "@fontsource/manrope": "^5.1.0",
+    "@fontsource/cormorant-garamond": "^5.1.0",
+    "@fontsource/cormorant": "^5.1.0",
+    "@fontsource/amiri": "^5.1.0",
+    "@fontsource/alex-brush": "^5.1.0",
+    "@fontsource/monsieur-la-doulaise": "^5.1.0",
+    "@fontsource/gwendolyn": "^5.1.0",
+    "@fontsource/dm-sans": "^5.1.0",
+    "@fontsource/imperial-script": "^5.1.0",
+    "@fontsource/mea-culpa": "^5.1.0"
+  }
+}
